@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>for you</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+  transition: background 1.5s ease;
+  background-size: cover;
+  background-position: center;
+}
+
+.overlay {
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.4);
+}
+
+section {
+  height: 100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  padding:20px;
+  position:relative;
+  z-index:2;
+}
+
+.text {
+  max-width:600px;
+  line-height:1.8;
+  opacity:0;
+  transform: translateY(40px);
+  transition:1s;
+}
+
+.show {
+  opacity:1;
+  transform: translateY(0);
+}
+
+button {
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ffd1dc;
+  cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<audio id="music" loop>
+  <source src="palagi.mp3" type="audio/mpeg">
+</audio>
+
+<section>
+  <div class="text">hi…<br><br>i made this for you</div>
+  <button onclick="start()">tap slowly</button>
+</section>
+
+<section>
+  <div class="text">before you continue…<br><br>are you ready?</div>
+  <button onclick="next()">yeah</button>
+  <button onclick="next()">i guess…</button>
+</section>
+
+<section>
+  <div class="text">do you remember how we met?<br><br>it started with a simple “hello”<br>on HelloTalk<br><br>something small<br>something ordinary</div>
+</section>
+
+<section>
+  <div class="text">but somehow…<br><br>it didn’t stay that way</div>
+</section>
+
+<section>
+  <div class="text">we’re not even in the same place<br><br>lapu-lapu city and jakarta<br><br>different spaces<br>different routines<br>even a little time difference</div>
+</section>
+
+<section>
+  <div class="text">but strangely…<br><br>it never really felt that far</div>
+</section>
+
+<section>
+  <div class="text">talking to you became part of my day<br><br>not something big<br><br>just something that slowly felt right</div>
+</section>
+
+<section>
+  <div class="text">“thank you for today”<br><br>it’s simple<br><br>but it stays with me</div>
+</section>
+
+<section>
+  <div class="text">i notice the way you care<br><br>you guide me quietly<br><br>and somehow lead me to something better</div>
+</section>
+
+<section>
+  <div class="text">those little sounds you make…<br><br>soft, random, sometimes playful<br><br>they feel comforting</div>
+</section>
+
+<section>
+  <div class="text">our random conversations…<br><br>they don’t always make sense<br><br>but i enjoy every part of them</div>
+</section>
+
+<section>
+  <div class="text">and somehow…<br><br>i started saying “whatsoever” too</div>
+</section>
+
+<section>
+  <div class="text">i didn’t notice when it changed<br><br>but you became someone<br>i look forward to</div>
+</section>
+
+<section>
+  <div class="text">i don’t focus on your past<br><br>what matters is who you are now<br><br>and who you’re becoming</div>
+</section>
+
+<section>
+  <div class="text">i’m still growing<br><br>still building my life<br><br>even if it’s just 0.1% at a time</div>
+</section>
+
+<section>
+  <div class="text">and somehow…<br><br>i want to grow like that<br>with you</div>
+</section>
+
+<section>
+  <div class="text">not something rushed<br><br>just something real<br><br>something we choose every day</div>
+</section>
+
+<section>
+  <div class="text">i tried to keep it simple<br><br>but the more i stay…<br><br>the clearer it becomes</div>
+</section>
+
+<section>
+  <div class="text">i know…<br><br>age matters to you</div>
+</section>
+
+<section>
+  <div class="text">and i understand that<br><br>but maybe…<br><br>let me change what that means</div>
+</section>
+
+<section>
+  <div class="text">because…<br><br>i like you</div>
+</section>
+
+<section>
+  <div class="text">you don’t have to say anything right away<br><br>i just wanted you to know</div>
+</section>
+
+<section>
+  <div class="text">but if you feel like responding…</div>
+  <button onclick="goIG()">let’s talk more</button>
+  <button onclick="goIG()">i need time</button>
+  <button onclick="goIG()">this made me smile</button>
+</section>
+
+<script>
+const texts = document.querySelectorAll('.text');
+const sections = document.querySelectorAll('section');
+
+const images = [
+"foto1.jpg",
+"foto1.jpg",
+"foto2.jpg",
+"foto2.jpg",
+"foto3.jpg",
+"foto3.jpg",
+"foto4.jpg",
+"foto4.jpg",
+"foto5.jpg",
+"foto5.jpg",
+"foto5.jpg",
+"foto5.jpg",
+"foto6.jpg",
+"foto6.jpg",
+"foto6.jpg",
+"foto6.jpg",
+"foto6.jpg",
+"foto6.jpg",
+"foto6.jpg",
+"foto6.jpg"
+];
+
+function showOnScroll() {
+  sections.forEach((sec, i) => {
+    const top = sec.getBoundingClientRect().top;
+
+    if (top < window.innerHeight - 100) {
+      sec.querySelector('.text').classList.add('show');
+      document.body.style.backgroundImage = `url(${images[i]})`;
+    }
+  });
+}
+
+window.addEventListener('scroll', showOnScroll);
+
+function start() {
+  document.getElementById('music').play();
+  window.scrollBy({ top: window.innerHeight, behavior: 'smooth' });
+}
+
+function next() {
+  window.scrollBy({ top: window.innerHeight, behavior: 'smooth' });
+}
+
+function goIG() {
+  window.location.href = "https://instagram.com/larasetiaageng";
+}
+</script>
+
+</body>
+</html>
